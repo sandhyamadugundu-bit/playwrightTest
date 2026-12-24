@@ -11,10 +11,9 @@ test('test', async ({ page }) => {
   await page.waitForTimeout(1000);
   await page.locator('body').press('ControlOrMeta+c');
   await page.locator('[data-test="password"]').click();
-  await page.locator('[data-test="password"]').fill('secret_sauce123');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
   await page.locator('[data-test="login-button"]').click();
   await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.waitForTimeout(3000);
 });
 
 //import { test, expect, devices } from '@playwright/test';
