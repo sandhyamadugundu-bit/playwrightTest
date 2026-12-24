@@ -28,7 +28,11 @@ test('Login Script 1', async ({ page }) => {
 })
 
 
+<<<<<<< HEAD
 test('Login Script 2', async ({ page }) => {
+=======
+test.only('Login Script 2', async ({ page }) => {
+>>>>>>> 075e2b0 (Fixing locator)
 
     await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
 
@@ -41,7 +45,11 @@ test('Login Script 2', async ({ page }) => {
     await page.getByRole('textbox', { name: 'Password' }).press('CapsLock');
     await page.getByRole('textbox', { name: 'Password' }).fill('admin123');
     await page.getByRole('button', { name: 'Login' }).click();
+<<<<<<< HEAD
     await page.getByRole('listitem').filter({ hasText: 'Nur Nisamiza' }).locator('i').click();
+=======
+    await page.locator('i.oxd-userdropdown-icon').click();
+>>>>>>> 075e2b0 (Fixing locator)
     await page.getByRole('menuitem', { name: 'Logout' }).click();
     await page.getByRole('button', { name: 'Login' }).click();
 
