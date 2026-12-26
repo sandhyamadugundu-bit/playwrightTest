@@ -20,7 +20,6 @@ test('Assertions Demo', async ({ page }) => {
 
 
     //Login using credentials
-    await page.locator('[data-test="login-button"]').click();
     await page.locator('[data-test="username"]').click();
     await page.locator('[data-test="username"]').fill('standard_user');
     await page.locator('[data-test="password"]').click();
@@ -36,22 +35,28 @@ test('Assertions Demo', async ({ page }) => {
     await expect(page.locator('text=Products')).toBeVisible()
     await expect(page.locator('xpath=//div[@class="inventory_item"]')).toHaveCount(6);
 
-   // await page.pause()
+ //await page.pause()
 
 //     Exercise 3: Product validation
 // 1. Verify that the product Sauce Labs Backpack is visible.
 // 2. Verify that its price is $29.99.
 // 3. Verify that the Add to cart button is enabled.
-//Sauce Labs Backpack
-//  await expect(page.locator('Sauce Labs Backpack', {exact: true})).toBeVisible()
- 
-// // const price = await page.locator(#inventory_item_price)
- 
-//  await expect(page.getByText('$29.99')).toContainText
+// 1. Verify product visibility
+ await expect(page.getByText('Sauce Labs Backpack', {exact: true})).toBeVisible()
 
-//  //locator('[data-test="add-to-cart-sauce-labs-backpack"]')
+// 2. Verify product price
+const backPack = await page.getByText('streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.').locator('xpath=../..')
+const price = await backPack.locator('xpath=.//div[@class="inventory_item_price"]').textContent()
+console.log(price)
+await expect(price).toBe('$29.99')
 
-// await expect(page.locator('[data-test="add-to-cart-sauce-labs-backpack"]')).toBeEnabled()
+// 3. Verify Add to Cart button is enabled
+await expect(page.locator('xpath = //button[@id="add-to-cart-sauce-labs-backpack"]')).toBeEnabled()
+
+
+await page.close()
+
+
 
 
 
