@@ -3,7 +3,7 @@ import { test, expect, browser, chromium } from '@playwright/test'
 test('Slow Motion and Video Recording Demo', async () => {
 
     const newBrowser = await chromium.launch({
-        headless: false,
+        headless: true,
         slowMo: 1000
     });
 
