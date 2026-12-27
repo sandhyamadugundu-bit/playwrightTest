@@ -35,45 +35,26 @@ test('Assertions Demo', async ({ page }) => {
     await expect(page.locator('text=Products')).toBeVisible()
     await expect(page.locator('xpath=//div[@class="inventory_item"]')).toHaveCount(6);
 
- //await page.pause()
+    //await page.pause()
 
-//     Exercise 3: Product validation
-// 1. Verify that the product Sauce Labs Backpack is visible.
-// 2. Verify that its price is $29.99.
-// 3. Verify that the Add to cart button is enabled.
-// 1. Verify product visibility
- await expect(page.getByText('Sauce Labs Backpack', {exact: true})).toBeVisible()
+    //     Exercise 3: Product validation
+    // 1. Verify that the product Sauce Labs Backpack is visible.
+    // 2. Verify that its price is $29.99.
+    // 3. Verify that the Add to cart button is enabled.
+    // 1. Verify product visibility
+    await expect(page.getByText('Sauce Labs Backpack', { exact: true })).toBeVisible()
 
-// 2. Verify product price
-const backPack = await page.getByText('streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.').locator('xpath=../..')
-const price = await backPack.locator('xpath=.//div[@class="inventory_item_price"]').textContent()
-console.log(price)
-await expect(price).toBe('$29.99')
+    // 2. Verify product price
+    const backPack = await page.getByText('streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.').locator('xpath=../..')
+    const price = await backPack.locator('xpath=.//div[@class="inventory_item_price"]').textContent()
+    console.log(price)
+    await expect(price).toBe('$29.99')
 
-// 3. Verify Add to Cart button is enabled
-await expect(page.locator('xpath = //button[@id="add-to-cart-sauce-labs-backpack"]')).toBeEnabled()
-
-
-await page.close()
+    // 3. Verify Add to Cart button is enabled
+    await expect(page.locator('xpath = //button[@id="add-to-cart-sauce-labs-backpack"]')).toBeEnabled()
 
 
+    await page.close()
 
-
-
-
-
-
-
-
-
-
-
-    // await page.goto('https://kitchen.applitools.com/')
-    // await page.pause()
-    // await expect(page.getByRole('heading', { name: 'The Kitchen' })).toHaveCount(1);
-
-    // if( await page.$('text=The Kitchen')){
-    // await page.getByRole('heading', { name: 'The Kitchen' }).click()
-    // }
 
 })

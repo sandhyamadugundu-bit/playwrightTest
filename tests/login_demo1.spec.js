@@ -25,6 +25,8 @@ test('Login Script 1', async ({ page }) => {
     //Click sign in button
     await page.locator('a:has-text("Sign in")').click()
     await page.waitForTimeout(2000)
+
+    await page.close()
 })
 
 
@@ -42,6 +44,7 @@ test('Login Script 2', async ({ page }) => {
     await page.locator('i.oxd-userdropdown-icon').click();
     await page.getByRole('menuitem', { name: 'Logout' }).click();
     await page.getByRole('button', { name: 'Login' }).click();
+    await page.close()
 
 })
 

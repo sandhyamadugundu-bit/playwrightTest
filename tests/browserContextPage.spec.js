@@ -8,7 +8,7 @@ test('My first test', async ({page}) => {
 })
 
 /* Browser, Context, Page creation */
-test.only('Browser,Context,Page', async () => {
+test('Browser,Context,Page', async () => {
 
     const browser = await chromium.launch()
 
