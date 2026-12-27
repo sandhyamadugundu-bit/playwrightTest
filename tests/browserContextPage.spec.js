@@ -1,8 +1,8 @@
 
-const {test, expect, chromium} = require('@playwright/test')
+const { test, expect, chromium } = require('@playwright/test')
 
 /* Basic test */
-test('My first test', async ({page}) => {
+test('My first test', async ({ page }) => {
     await page.goto('https://google.com')
     await expect(page).toHaveTitle("Google")
 })
@@ -30,5 +30,7 @@ test('Browser,Context,Page', async () => {
     await page3.goto('https://www.youtube.com')
     await expect(page3).toHaveTitle('YouTube')
 
-    await browser.close()
+    await context.close();
+    await context2.close();
+    await browser.close();
 })

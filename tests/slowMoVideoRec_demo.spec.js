@@ -35,6 +35,7 @@ test('Slow Motion and Video Recording Demo', async () => {
     //Click sign in button
     await page1.locator('a:has-text("Sign in")').click()
 
-    context1.close()
+    await context1.close();
+    await newBrowser.close();
 
 })
