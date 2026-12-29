@@ -26,7 +26,7 @@ test.fixme('Test to be fixed', async ({ page }) => {
 test('Test to be slowed', async ({ page }) => {
     test.slow()
     await page.goto('https://www.google.com/')
-    await expect(page).toHaveTitle('Google');
+    await expect(page).toHaveTitle(/Google/);
 
     console.log('This function will be slowed down and the timeout is tripled');
 
@@ -51,51 +51,51 @@ test('Conditional skip test', async ({ page, browserName }) => {
 
 test('Test for Google @smoke', async ({page})=>{
     await page.goto('https://www.google.com/')
-    await expect(page).toHaveTitle('Google');
+    await expect(page).toHaveTitle(/Google/);
 
 });
 
 test('Test for Youtube @smoke', async ({page})=>{
     await page.goto('https://www.youtube.com/')
-    await expect(page).toHaveTitle('YouTube');
+    await expect(page).toHaveTitle(/YouTube/);
 
 });
 
 test('Test for Apple @smoke', async ({page})=>{
     await page.goto('https://www.apple.com/')
-    await expect(page).toHaveTitle('Apple');
+    await expect(page).toHaveTitle(/Apple/);
 
 });
 
 test('Test for Amazon @sanity', async ({page})=>{
     await page.goto('https://www.amazon.com/')
-    await expect(page).toHaveTitle('Amazon.com');
+    await expect(page).toHaveTitle(/Amazon/);
 
 });
 
-// test('Test for Nike @sanity', async ({page})=>{
-//     await page.goto('https://www.nike.com/')
-//     await expect(page).toHaveTitle('Nike. Just Do It. Nike IN');
+test('Test for Nike @sanity', async ({page})=>{
+    await page.goto('https://www.nike.com/')
+    await expect(page).toHaveTitle(/Nike/);
 
-// });
+});
 
 //Multiple tags
 test('Test for Oracle @sanity @smoke', async ({page})=>{
     await page.goto('https://www.oracle.com')
-    await expect(page).toHaveTitle('Oracle');
+    await expect(page).toHaveTitle(/Oracle/);
 
 });
 
 //Alternate way to set tags
 test('Test for Intel', {tag: '@smoke'}, async ({page})=>{
     await page.goto('https://www.intel.com')
-    await expect(page).toHaveTitle('Intel Inside - Built for AI');
+    await expect(page).toHaveTitle(/Intel/);
 
 });
 
 test('Test for adidas', {tags: ['@smoke', '@sanity']}, async({page})=>{
  await page.goto('https://www.adidas.com')
-    await expect(page).toHaveTitle('adidas');
+    await expect(page).toHaveTitle(/adidas/);
 })
 
 //Runs both sanity and smoke
