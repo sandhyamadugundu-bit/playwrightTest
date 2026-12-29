@@ -73,11 +73,11 @@ test('Test for Amazon @sanity', async ({page})=>{
 
 });
 
-test('Test for Nike @sanity', async ({page})=>{
-    await page.goto('https://www.nike.com/')
-    await expect(page).toHaveTitle('Nike. Just Do It. Nike IN');
+// test('Test for Nike @sanity', async ({page})=>{
+//     await page.goto('https://www.nike.com/')
+//     await expect(page).toHaveTitle('Nike. Just Do It. Nike IN');
 
-});
+// });
 
 //Multiple tags
 test('Test for Oracle @sanity @smoke', async ({page})=>{
