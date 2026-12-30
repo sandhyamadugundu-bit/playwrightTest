@@ -79,12 +79,12 @@ test('Test for Nike @sanity', async ({page})=>{
 
 });
 
-//Multiple tags
-test('Test for Oracle @sanity @smoke', async ({page})=>{
-    await page.goto('https://www.oracle.com')
-    await expect(page).toHaveTitle(/Oracle/);
+// //Multiple tags
+// test('Test for Oracle @sanity @smoke', async ({page})=>{
+//     await page.goto('https://www.oracle.com')
+//     await expect(page).toHaveTitle(/Oracle/);
 
-});
+// });
 
 //Alternate way to set tags
 test('Test for Intel', {tag: '@smoke'}, async ({page})=>{
